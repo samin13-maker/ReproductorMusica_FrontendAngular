@@ -1,0 +1,63 @@
+$gold: #FFD700;
+$almost-black: #121212;
+
+:host { display: block; width: 100%; height: 100%; }
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  height: 100%;
+  padding: 0 25px;
+}
+
+.logo-area {
+  display: flex; align-items: center; gap: 10px;
+  .logo-icon { font-size: 1.8rem; color: $gold; }
+  .brand-name { font-size: 1.2rem; font-weight: 700; color: white; }
+}
+
+.center-area {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+  margin-right: auto; 
+  margin-left: 40px;
+}
+
+.home-btn {
+  background-color: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%; 
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+
+  &:hover {
+    background-color: $gold;
+    color: black;
+    border-color: $gold;
+    transform: scale(1.1);
+  }
+}
+
+.search-bar-container {
+  display: flex;
+  align-items: center;
+  background-color: $almost-black;
+  border-radius: 50px;
+  padding: 10px 20px;
+  width: 350px;
+  border: 1px solid #333;
+  transition: border-color 0.3s ease;
+
+  &:hover, &:focus-within { border-color: #555; }
+  .search-icon { color: #aaa; margin-right: 10px; cursor: pointer; }
+  input { background: transparent; border: none; color: white; width: 100%; outline: none; }
+}

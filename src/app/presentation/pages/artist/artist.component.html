@@ -1,0 +1,22 @@
+<div class="artist-container" *ngIf="!loading">
+  <div class="artist-header">
+    <img [src]="artista.images?.[0]?.url || 'assets/no-img.png'" class="artist-img">
+    <div class="info">
+      <h1>{{ artista.name }}</h1>
+      <p style="color:#FFD700;">Artista verificado</p>
+    </div>
+  </div>
+
+  <div class="albums-section">
+    <h3>Discografía</h3>
+    <div class="grid-cards">
+      <div class="card" *ngFor="let album of albums" (click)="irAlAlbum(album)">
+        <img [src]="album.images?.[1]?.url || 'assets/no-img.png'">
+        <div class="card-details">
+          <div class="name">{{ album.name }}</div>
+          <div class="year">{{ album.release_date | date:'yyyy' }} • Álbum</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

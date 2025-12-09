@@ -1,0 +1,22 @@
+<div class="home-container">
+  
+  <h1 class="page-title">Artistas Más Populares</h1>
+
+  <div *ngIf="loading" style="text-align:center; padding:50px;">
+    <i class="fas fa-spinner fa-spin fa-2x" style="color:#FFD700"></i>
+  </div>
+
+  <div class="artist-grid" *ngIf="!loading">
+    <div class="artist-card" *ngFor="let artist of artistasPopulares" (click)="verArtista(artist)">
+      
+      <div class="img-wrapper">
+        <img [src]="artist.images[0]?.url || 'assets/no-img.png'">
+        <div class="play-overlay"><i class="fas fa-play"></i></div>
+      </div>
+
+      <div class="name">{{ artist.name }}</div>
+      <div class="genre">Artista</div>
+    </div>
+  </div>
+
+</div>

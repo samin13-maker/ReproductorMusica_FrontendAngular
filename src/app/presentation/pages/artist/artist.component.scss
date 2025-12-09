@@ -1,0 +1,36 @@
+.artist-container { padding: 30px; color: white; height: 100%; overflow-y: auto; }
+
+.artist-header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+
+  .img-container img {
+    width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.2);
+  }
+
+  h1 { font-size: 3.5rem; margin: 0; font-weight: bold; }
+  p { color: #ccc; margin: 10px 0; }
+  
+  .spotify-btn {
+    display: inline-block; background: #1DB954; color: white; padding: 10px 25px;
+    border-radius: 20px; text-decoration: none; font-weight: bold; margin-top: 10px;
+  }
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+
+  .card {
+    background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; cursor: pointer;
+    transition: 0.3s;
+    &:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+    img { width: 100%; border-radius: 4px; margin-bottom: 10px; }
+    .title { font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .year { font-size: 0.8rem; color: #888; }
+  }
+}

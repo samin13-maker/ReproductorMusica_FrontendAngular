@@ -1,0 +1,17 @@
+<div class="navbar-container">
+  <div class="logo-area" routerLink="/home" style="cursor: pointer;">
+    <i class="fas fa-music logo-icon"></i>
+    <span class="brand-name">GoldenMusic</span>
+  </div>
+  
+  <div class="center-area">
+    <button class="home-btn" routerLink="/home" title="Volver al Inicio">
+      <i class="fas fa-home"></i>
+    </button>
+
+    <div class="search-bar-container">
+      <i class="fas fa-search search-icon" (click)="buscar(txtBuscar.value)"></i>
+      <input type="text" placeholder="Buscar..." #txtBuscar (keyup.enter)="buscar(txtBuscar.value)">
+    </div>
+  </div>
+</div>

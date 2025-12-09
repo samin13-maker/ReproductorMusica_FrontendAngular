@@ -1,0 +1,31 @@
+<div class="search-container">
+  <h2 class="section-title">Resultado de la búsqueda</h2>
+
+  <div class="results-grid" *ngIf="!loading">
+    
+    <div class="group-section">
+      <h3>Álbumes</h3>
+      <div class="card-grid">
+        <div class="card" *ngFor="let album of albumes" (click)="verAlbum(album)">
+          <img [src]="album.images[1]?.url || 'assets/no-img.png'" alt="album">
+          <div class="card-info">
+            <div class="main-text">{{ album.name }}</div>
+            <div class="sub-text">{{ album.artists[0].name }}</div>
+            <div class="year-text">{{ album.release_date | date:'yyyy' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group-section">
+      <h3>Artistas</h3>
+      <div class="artist-list">
+        <div class="artist-circle" *ngFor="let artist of artistas" (click)="verArtista(artist)">
+          <img [src]="artist.images?.[0]?.url || 'assets/no-img.png'" class="circle-img">
+          <div class="artist-name">{{ artist.name }}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

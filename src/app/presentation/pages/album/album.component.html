@@ -1,0 +1,38 @@
+<div *ngIf="loading" style="padding: 50px; text-align: center; color: white;">
+    <h2><i class="fas fa-spinner fa-spin"></i> Cargando...</h2>
+</div>
+
+<div class="album-view" *ngIf="!loading && album">
+  
+  <div class="header">
+    <img [src]="album.images?.[0]?.url || 'assets/no-img.png'" class="shadow-gold" style="width:220px; border-radius:10px;">
+    <div class="details">
+      <h3>ÁLBUM</h3>
+      <h1>{{ album.name }}</h1>
+      <p class="meta">
+        {{ album.artists?.[0]?.name }} • {{ album.release_date | date:'yyyy' }} • {{ album.total_tracks }} canciones
+      </p>
+      
+      <button (click)="playAlbum()" class="play-all-btn">
+        <i class="fas fa-play"></i> Reproducir
+      </button>
+    </div>
+  </div>
+
+  <div class="track-table">
+    <div class="row header-row">
+      <div class="col-num">#</div>
+      <div class="col-title">Título</div>
+      <div class="col-time"><i class="far fa-clock"></i></div>
+    </div>
+
+    <div class="row track-row" *ngFor="let track of tracks; let i = index" (click)="playSong(track, i)">
+      <div class="col-num" style="color: #FFD700;">{{ i + 1 }}</div>
+      <div class="col-title">
+        <div class="song-name">{{ track.name }}</div>
+        <div class="artist-name">{{ track.artists?.[0]?.name }}</div>
+      </div>
+      <div class="col-time">{{ (track.duration_ms || 0) / 60000 | number:'1.2-2' }}</div> 
+    </div>
+  </div>
+</div>

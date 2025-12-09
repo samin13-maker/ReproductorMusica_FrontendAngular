@@ -1,0 +1,54 @@
+.sidebar-container {
+  padding-top: 10px;
+}
+
+h3 { 
+  color: #ccc; 
+  font-size: 0.9rem; 
+  margin: 15px; 
+  font-weight: bold;
+}
+
+.item { 
+  display: flex; 
+  gap: 10px; 
+  margin-bottom: 12px; 
+  cursor: pointer; 
+  padding: 5px 15px; 
+  transition: background-color 0.2s;
+  border-radius: 5px;
+
+  &:hover { 
+    background: rgba(255,255,255,0.1); 
+  }
+}
+
+img { 
+  width: 40px; 
+  height: 40px; 
+  border-radius: 4px; 
+  object-fit: cover;
+}
+
+.txt { 
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.t { 
+  color: white; 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  font-size: 0.9rem; 
+}
+
+.a { 
+  color: #aaa; 
+  font-size: 0.75rem; 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis;
+}

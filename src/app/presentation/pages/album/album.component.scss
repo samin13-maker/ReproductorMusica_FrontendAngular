@@ -1,0 +1,52 @@
+.album-view { padding: 30px; color: white; }
+
+.header {
+  display: flex; gap: 30px; align-items: flex-end; margin-bottom: 40px;
+  img { width: 230px; height: 230px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+  .shadow-gold { box-shadow: 0 0 25px rgba(255, 215, 0, 0.25); } 
+  
+  h3 { font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; letter-spacing: 1px; }
+  h1 { font-size: 3rem; font-weight: 800; margin: 0 0 20px 0; line-height: 1; }
+  .meta { color: #ccc; font-size: 0.9rem; font-weight: 500; }
+}
+
+.track-table {
+  .row {
+    display: flex; align-items: center; padding: 10px 15px; border-radius: 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    
+    &.header-row { color: #aaa; text-transform: uppercase; font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 10px;}
+    &.track-row { 
+      cursor: pointer; 
+      &:hover { background-color: rgba(255,255,255,0.1); .col-num { color: #FFD700; } }
+    }
+  }
+
+  .col-num { width: 40px; text-align: center; color: #aaa; }
+  .col-title { flex-grow: 1; padding-left: 20px; }
+  .col-time { width: 60px; text-align: right; color: #aaa; font-size: 0.85rem; }
+
+  .song-name { font-size: 1rem; color: white; }
+  .artist-name { font-size: 0.8rem; color: #aaa; }
+}
+
+.play-all-btn {
+  margin-top: 20px;
+  background-color: #1DB954; 
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &:hover {
+    transform: scale(1.05);
+    background-color: #1ed760;
+  }
+}

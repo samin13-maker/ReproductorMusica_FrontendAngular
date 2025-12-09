@@ -1,0 +1,43 @@
+<div class="player-container" *ngIf="currentTrack">
+  
+  <div class="song-info">
+    <div class="title">{{ currentTrack.name }}</div>
+    <div class="artist">{{ currentTrack.artists?.[0]?.name }}</div>
+  </div>
+
+  <div class="controls-area">
+    <div class="buttons">
+      <i class="fas fa-random action-btn"></i>
+      
+      <i class="fas fa-step-backward action-btn" (click)="prev()"></i>
+      
+      <div class="play-circle" (click)="togglePlay()">
+        <i class="fas" [ngClass]="isPlaying ? 'fa-pause' : 'fa-play'"></i>
+      </div>
+
+      <i class="fas fa-step-forward action-btn" (click)="next()"></i>
+      
+      <i class="fas fa-retweet action-btn"></i>
+    </div>
+
+    <div class="progress-bar-container">
+      <span class="time">{{ currentTimeStr }}</span>
+      
+      <input type="range" 
+             min="0" max="100" 
+             [value]="progress"
+             (input)="seek($event)"
+             [style.background-size]="progress + '% 100%'"
+             class="seek-slider">
+             
+      <span class="time">{{ totalTimeStr }}</span>
+    </div>
+  </div>
+
+  <audio #audioPlayer [src]="currentTrack.preview_url" (timeupdate)="updateProgress()" (ended)="next()"></audio>
+
+</div>
+
+<div class="placeholder" *ngIf="!currentTrack" style="text-align:center; color:#666; padding-top:20px;">
+  Selecciona una canción de la lista...
+</div>

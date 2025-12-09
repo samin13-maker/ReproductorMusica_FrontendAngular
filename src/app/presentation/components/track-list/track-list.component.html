@@ -1,0 +1,12 @@
+<div class="sidebar-container">
+  <h3>Canciones Recomendadas</h3>
+  
+  <div *ngFor="let track of tracks; let i = index" class="item" (click)="playList(i)">
+     <img [src]="track.album?.images?.[2]?.url || 'assets/no-img.png'" alt="track cover">
+     
+     <div class="txt">
+       <div class="t">{{ track.name }}</div>
+       <div class="a">{{ track.artists?.[0]?.name }}</div>
+     </div>
+  </div>
+</div>
